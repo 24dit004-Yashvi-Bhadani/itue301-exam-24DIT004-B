@@ -78,9 +78,33 @@ router.patch('/:id', authGuard, authorize('doctor', 'admin'), async (req, res, n
       });
     }
 
-    doctor.isAvailable = !doctor.isAvailable;
-    await doctor.save();
+    const hasFeeUpdate = req.body && req.body.consultationFee !== undefined;
 
+    if (hasFeeUpdate) {
+      if (req.user.role !== 'admin') {
+        return res.status(403).json({
+          success: false,
+          message: 'Forbidden: only admin can update consultation fees.',
+        });
+      }
+      const parsedFee = Number(req.body.consultationFee);
+      if (Number.isNaN(parsedFee)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Consultation fee must be a valid number.',
+        });
+      }
+      doctor.consultationFee = parsedFee;
+    }
+
+    if (req.body && req.body.isAvailable !== undefined) {
+      doctor.isAvailable = Boolean(req.body.isAvailable);
+    } else if (!hasFeeUpdate) {
+      // Preserve Task 3/5 behavior: PATCH /api/v1/doctors/:id with empty body toggles availability
+      doctor.isAvailable = !doctor.isAvailable;
+    }
+
+    await doctor.save();
     cache.del(DOCTORS_CACHE_KEY);
 
     return res.status(200).json({

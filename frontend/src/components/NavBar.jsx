@@ -85,11 +85,23 @@ export default function NavBar() {
               )}
 
               {token && role === 'admin' && (
-                <li>
-                  <Link to="/admin" className={linkClass('/admin')}>
-                    Admin Panel
-                  </Link>
-                </li>
+                <>
+                  <li>
+                    <Link to="/admin" className={linkClass('/admin')}>
+                      Doctor Availability
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/add-doctor" className={linkClass('/admin/add-doctor')}>
+                      Add Doctor
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/admin/appointments" className={linkClass('/admin/appointments')}>
+                      Clinic Appointments
+                    </Link>
+                  </li>
+                </>
               )}
             </ul>
           </nav>

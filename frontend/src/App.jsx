@@ -9,6 +9,8 @@ import MyAppointmentsPage from './pages/MyAppointmentsPage';
 
 const DoctorPanel = lazy(() => import('./pages/DoctorPanel'));
 const AdminPanel = lazy(() => import('./pages/AdminPanel'));
+const AdminAddDoctorPage = lazy(() => import('./pages/AdminAddDoctorPage'));
+const AdminAppointmentsPage = lazy(() => import('./pages/AdminAppointmentsPage'));
 const ConsultationsPage = lazy(() => import('./pages/ConsultationsPage'));
 
 function AppLayout() {
@@ -87,6 +89,40 @@ function AppLayout() {
                   }
                 >
                   <AdminPanel />
+                </Suspense>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/add-doctor"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <Suspense
+                  fallback={
+                    <div className="loading-bar" role="status">
+                      <progress aria-label="Loading add doctor form" />
+                      <span>Loading add doctor page…</span>
+                    </div>
+                  }
+                >
+                  <AdminAddDoctorPage />
+                </Suspense>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/appointments"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <Suspense
+                  fallback={
+                    <div className="loading-bar" role="status">
+                      <progress aria-label="Loading clinic appointments" />
+                      <span>Loading clinic appointments…</span>
+                    </div>
+                  }
+                >
+                  <AdminAppointmentsPage />
                 </Suspense>
               </ProtectedRoute>
             }
