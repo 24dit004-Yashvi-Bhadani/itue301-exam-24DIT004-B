@@ -160,13 +160,13 @@ export default function ProfileModal({ open, onClose }) {
 
             <div className="form-group">
               <label htmlFor="profile-phone">Phone Number</label>
-              <span className="field-hint">10-digit mobile number.</span>
               <input
                 id="profile-phone"
                 type="tel"
                 inputMode="numeric"
                 pattern="\d{10}"
                 className="form-control"
+                placeholder="10-digit mobile number (e.g., 9876543210)"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 required

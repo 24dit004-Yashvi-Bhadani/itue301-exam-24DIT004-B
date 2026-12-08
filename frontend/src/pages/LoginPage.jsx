@@ -225,19 +225,15 @@ export default function LoginPage() {
 
                   <div className="form-group">
                     <label htmlFor="auth-phone">Phone Number</label>
-                    <span id="auth-phone-hint" className="field-hint">
-                      10-digit mobile number (e.g., 9876543210).
-                    </span>
                     <input
                       id="auth-phone"
                       name="phone"
                       type="tel"
                       inputMode="numeric"
                       className="form-control"
-                      placeholder="10-digit mobile number"
+                      placeholder="10-digit mobile number (e.g., 9876543210)"
                       autoComplete="tel"
                       pattern="\d{10}"
-                      aria-describedby="auth-phone-hint"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       required
@@ -248,20 +244,16 @@ export default function LoginPage() {
 
               <div className="form-group">
                 <label htmlFor="auth-email">Email Address</label>
-                <span id="auth-email-hint" className="field-hint">
-                  Format: name@example.com
-                </span>
                 <input
                   id="auth-email"
                   name="email"
                   type="email"
                   className="form-control"
-                  placeholder="Email address"
+                  placeholder="name@example.com"
                   autoComplete="email"
                   autoCorrect="off"
                   autoCapitalize="none"
                   spellCheck={false}
-                  aria-describedby="auth-email-hint"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -270,18 +262,14 @@ export default function LoginPage() {
 
               <div className="form-group">
                 <label htmlFor="auth-password">Password</label>
-                <span id="auth-password-hint" className="field-hint">
-                  Minimum 6 characters.
-                </span>
                 <div className="password-row">
                   <input
                     id="auth-password"
                     name="password"
                     type={showPassword ? 'text' : 'password'}
                     className="form-control"
-                    placeholder="Password"
+                    placeholder="Password (minimum 6 characters)"
                     autoComplete={isSignup ? 'new-password' : 'current-password'}
-                    aria-describedby="auth-password-hint"
                     minLength={6}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
