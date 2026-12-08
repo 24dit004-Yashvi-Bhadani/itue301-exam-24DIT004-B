@@ -82,6 +82,12 @@ export default function DoctorPanel() {
     }
   };
 
+  const sortedAppointments = [...appointments].sort((a, b) => {
+    const aDone = a.status === 'completed' ? 1 : 0;
+    const bDone = b.status === 'completed' ? 1 : 0;
+    return aDone - bDone;
+  });
+
   return (
     <section className="panel-stack">
       <div className="page-header">
@@ -105,7 +111,7 @@ export default function DoctorPanel() {
       ) : (
         <div className="card">
           <h2 className="section-heading">My Patient Visit Queue</h2>
-          {appointments.length === 0 ? (
+          {sortedAppointments.length === 0 ? (
             <p className="page-subtitle">No appointments assigned to you yet.</p>
           ) : (
             <div className="table-scroll">
@@ -122,7 +128,7 @@ export default function DoctorPanel() {
                   </tr>
                 </thead>
                 <tbody>
-                  {appointments.map((appt) => {
+                  {sortedAppointments.map((appt) => {
                     const nextLabel = NEXT_STATUS_LABEL[appt.status];
                     return (
                       <tr key={appt._id}>

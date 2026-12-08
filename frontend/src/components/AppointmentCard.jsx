@@ -1,27 +1,50 @@
 const STATUS_COLORS = {
   booked: {
-    backgroundColor: '#eff6ff',
-    color: '#1d4ed8',
+    backgroundColor: '#e0edff',
+    color: '#1e40af',
+    borderColor: '#93c5fd',
+  },
+  'checked-in': {
+    backgroundColor: '#ccfbf1',
+    color: '#115e59',
+    borderColor: '#5eead4',
+  },
+  'in-consultation': {
+    backgroundColor: '#ffedd5',
+    color: '#9a3412',
+    borderColor: '#fdba74',
+  },
+  completed: {
+    backgroundColor: '#dcfce7',
+    color: '#166534',
+    borderColor: '#86efac',
+  },
+  cancelled: {
+    backgroundColor: '#e2e8f0',
+    color: '#334155',
+    borderColor: '#94a3b8',
+  },
+};
+
+const CARD_SURFACE_COLORS = {
+  booked: {
+    backgroundColor: '#f5f9ff',
     borderColor: '#bfdbfe',
   },
   'checked-in': {
     backgroundColor: '#f0fdfa',
-    color: '#0f766e',
     borderColor: '#99f6e4',
   },
   'in-consultation': {
-    backgroundColor: '#fff7ed',
-    color: '#c2410c',
+    backgroundColor: '#fff8f1',
     borderColor: '#fed7aa',
   },
   completed: {
-    backgroundColor: '#f0fdf4',
-    color: '#15803d',
+    backgroundColor: '#f2fcf5',
     borderColor: '#bbf7d0',
   },
   cancelled: {
-    backgroundColor: '#f1f5f9',
-    color: '#475569',
+    backgroundColor: '#f8fafc',
     borderColor: '#cbd5e1',
   },
 };
@@ -53,10 +76,15 @@ export default function AppointmentCard({
   onOpenChat,
 }) {
   const badgeStyle = STATUS_COLORS[status] || STATUS_COLORS.booked;
+  const cardSurfaceStyle = CARD_SURFACE_COLORS[status] || CARD_SURFACE_COLORS.booked;
   const formattedDate = formatDateDDMMYYYY(date);
 
   return (
-    <article className="appointment-card" aria-label={`Appointment ${appointmentNo}`}>
+    <article
+      className="appointment-card"
+      style={cardSurfaceStyle}
+      aria-label={`Appointment ${appointmentNo}`}
+    >
       <div className="appointment-card-top">
         <span className="appointment-no">{appointmentNo}</span>
         <div className="badge-group">

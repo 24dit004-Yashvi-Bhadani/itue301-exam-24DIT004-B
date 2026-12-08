@@ -75,9 +75,9 @@ a {
 }
 
 .nav-container {
-  max-width: 1040px;
+  max-width: 1380px;
   margin: 0 auto;
-  padding: 0.85rem 1.25rem;
+  padding: 0.85rem 2rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -144,8 +144,47 @@ a {
 .nav-user {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.profile-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 38px;
+  padding: 0.25rem 0.75rem 0.25rem 0.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.profile-trigger-btn:hover {
+  background-color: var(--bg-tint);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.profile-icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.profile-trigger-text small {
+  font-weight: 500;
   color: var(--text-muted);
 }
 
@@ -157,10 +196,10 @@ a {
 }
 
 .page-main {
-  max-width: 1040px;
+  max-width: 1380px;
   width: 100%;
   margin: 0 auto;
-  padding: 2rem 1.25rem 3rem;
+  padding: 1.75rem 2rem 3rem;
 }
 
 .page-main.page-main-full {
@@ -609,11 +648,134 @@ a {
   border: 1px solid var(--border-subtle);
 }
 
+/* Summary Strip & Wide Booking Grid */
+.summary-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.summary-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.summary-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.summary-value {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.specialist-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.specialist-card {
+  width: 100%;
+  text-align: left;
+  padding: 0.9rem 1rem;
+  border-radius: 9px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.specialist-card:hover:not(:disabled) {
+  background-color: var(--bg-tint);
+  border-color: var(--primary);
+}
+
+.specialist-card.selected {
+  background-color: var(--bg-tint);
+  border-color: var(--primary);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+
+.specialist-card:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.specialist-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.avail-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid;
+}
+
+.avail-pill.on {
+  background-color: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.avail-pill.off {
+  background-color: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+
+.specialist-spec {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.specialist-fees {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .summary-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .booking-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Appointment Cards Grid */
 .appointments-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 1.15rem;
   margin-top: 1.25rem;
 }
 
@@ -625,6 +787,17 @@ a {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+}
+
+.appointment-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem 0.75rem;
+  margin: 0;
+  padding: 0.75rem 0;
+  border-top: 1px solid rgba(15, 23, 42, 0.1);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+  font-size: 0.875rem;
 }
 
 .appointment-card-top {
@@ -679,16 +852,7 @@ a {
   color: var(--text-main);
 }
 
-.appointment-meta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem 0.75rem;
-  margin: 0;
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid var(--border-subtle);
-  font-size: 0.875rem;
-}
+/* remove duplicate old .appointment-meta rule if present */
 
 .appointment-meta dt {
   font-size: 0.75rem;

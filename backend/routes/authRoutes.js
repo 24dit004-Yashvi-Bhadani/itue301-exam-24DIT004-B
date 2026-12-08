@@ -2,6 +2,9 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const Doctor = require('../models/Doctor');
+const authGuard = require('../middleware/authGuard');
+const { cache, DOCTORS_CACHE_KEY } = require('../config/cache');
 
 const router = express.Router();
 
@@ -95,6 +98,76 @@ router.post('/login', async (req, res, next) => {
         phone: user.phone,
         role: user.role,
       },
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.get('/me', authGuard, async (req, res, next) => {
+  try {
+    const user = await User.findById(req.user.id).lean();
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found.' });
+    }
+
+    let doctorProfile = null;
+    if (user.role === 'doctor') {
+      doctorProfile = await Doctor.findOne({ userId: user._id }).lean();
+    }
+
+    return res.status(200).json({
+      success: true,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone,
+        role: user.role,
+      },
+      doctorProfile,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.patch('/profile', authGuard, async (req, res, next) => {
+  try {
+    const { name, phone, specialization, experience, about } = req.body;
+    const user = await User.findById(req.user.id);
+    if (!user) {
+      return res.status(404).json({ success: false, message: 'User not found.' });
+    }
+
+    if (name !== undefined) user.name = name;
+    if (phone !== undefined) user.phone = phone;
+    await user.save();
+
+    let doctorProfile = null;
+    if (user.role === 'doctor') {
+      doctorProfile = await Doctor.findOne({ userId: user._id });
+      if (doctorProfile) {
+        if (name !== undefined) doctorProfile.name = user.name;
+        if (phone !== undefined) doctorProfile.phone = user.phone;
+        if (specialization !== undefined) doctorProfile.specialization = specialization;
+        if (experience !== undefined) doctorProfile.experience = experience;
+        if (about !== undefined) doctorProfile.about = about;
+        await doctorProfile.save();
+        cache.del(DOCTORS_CACHE_KEY);
+      }
+    }
+
+    return res.status(200).json({
+      success: true,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        phone: user.phone,
+        role: user.role,
+      },
+      doctorProfile,
     });
   } catch (err) {
     return next(err);

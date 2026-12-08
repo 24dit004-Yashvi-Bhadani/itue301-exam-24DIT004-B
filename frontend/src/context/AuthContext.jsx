@@ -32,6 +32,18 @@ export function AuthProvider({ children }) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(nextAuth));
   };
 
+  const updateUser = (userData) => {
+    setAuth((prev) => {
+      const nextAuth = {
+        ...prev,
+        user: userData,
+        role: userData?.role || prev.role,
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(nextAuth));
+      return nextAuth;
+    });
+  };
+
   const logout = () => {
     setAuth({ user: null, token: null, role: null });
     localStorage.removeItem(STORAGE_KEY);
@@ -44,6 +56,7 @@ export function AuthProvider({ children }) {
         token: auth.token,
         role: auth.role,
         login,
+        updateUser,
         logout,
       }}
     >

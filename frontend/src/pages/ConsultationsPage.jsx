@@ -27,15 +27,6 @@ function getInitials(name) {
   return cleaned.slice(0, 2).toUpperCase();
 }
 
-function isAppropriatePhone(rawPhone) {
-  if (!rawPhone) return false;
-  const digits = String(rawPhone).replace(/\D/g, '');
-  if (!/^[6-9]\d{9}$/.test(digits)) return false;
-  // Reject obvious dummy/repeated sequences like 9999999999 or 1234567890
-  if (/^(\d)\1{9}$/.test(digits)) return false;
-  return true;
-}
-
 export default function ConsultationsPage() {
   const { token, role, logout } = useAuth();
   const navigate = useNavigate();
@@ -232,8 +223,6 @@ export default function ConsultationsPage() {
 
   const doctorInfo = selectedAppointment?.doctorId;
   const patientInfo = selectedAppointment?.patientId;
-  const rawContact = role === 'doctor' ? patientInfo?.phone : doctorInfo?.phone;
-  const validContact = isAppropriatePhone(rawContact);
 
   const shellClasses = [
     'wa-shell',
@@ -522,20 +511,6 @@ export default function ConsultationsPage() {
                       : doctorInfo?.specialization || 'Clinic Specialist'}
                   </p>
                 </div>
-
-                {validContact ? (
-                  <div className="wa-profile-section">
-                    <span className="wa-profile-label">Contact Number</span>
-                    <p className="wa-profile-value">+91 {rawContact}</p>
-                  </div>
-                ) : (
-                  <div className="wa-profile-section">
-                    <span className="wa-profile-label">Clinic Contact</span>
-                    <p className="wa-profile-value">
-                      Direct number not shared — please message here or contact MediSlot reception.
-                    </p>
-                  </div>
-                )}
 
                 {role !== 'doctor' ? (
                   <>

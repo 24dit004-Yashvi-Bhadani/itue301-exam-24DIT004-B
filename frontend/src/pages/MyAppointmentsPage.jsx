@@ -81,11 +81,24 @@ export default function MyAppointmentsPage() {
     }
   };
 
-  const filteredAppointments = appointments.filter(
-    (a) =>
-      (statusFilter === 'All' || a.status === statusFilter) &&
-      (visitTypeFilter === 'All' || a.visitType === visitTypeFilter)
-  );
+  // Client-side filtering + always move completed appointments to the bottom
+  const filteredAppointments = appointments
+    .filter(
+      (a) =>
+        (statusFilter === 'All' || a.status === statusFilter) &&
+        (visitTypeFilter === 'All' || a.visitType === visitTypeFilter)
+    )
+    .sort((a, b) => {
+      const aCompleted = a.status === 'completed' ? 1 : 0;
+      const bCompleted = b.status === 'completed' ? 1 : 0;
+      return aCompleted - bCompleted;
+    });
+
+  const activeCount = appointments.filter((a) =>
+    ['booked', 'checked-in', 'in-consultation'].includes(a.status)
+  ).length;
+  const completedCount = appointments.filter((a) => a.status === 'completed').length;
+  const videoCount = appointments.filter((a) => a.visitType === 'video').length;
 
   return (
     <section>
@@ -95,6 +108,27 @@ export default function MyAppointmentsPage() {
           Track your clinic bookings, filter by status or visit type, and chat during active consultations.
         </p>
       </div>
+
+      {!loading && !error && (
+        <div className="summary-strip" aria-label="Appointment summary">
+          <div className="summary-card">
+            <span className="summary-label">Total Bookings</span>
+            <strong className="summary-value">{appointments.length}</strong>
+          </div>
+          <div className="summary-card">
+            <span className="summary-label">Active / Upcoming</span>
+            <strong className="summary-value">{activeCount}</strong>
+          </div>
+          <div className="summary-card">
+            <span className="summary-label">Completed Visits</span>
+            <strong className="summary-value">{completedCount}</strong>
+          </div>
+          <div className="summary-card">
+            <span className="summary-label">Video Visits</span>
+            <strong className="summary-value">{videoCount}</strong>
+          </div>
+        </div>
+      )}
 
       <div className="filters-bar" role="region" aria-label="Appointment filters">
         <div className="filter-item">
