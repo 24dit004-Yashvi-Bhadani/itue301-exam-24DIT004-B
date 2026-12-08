@@ -153,56 +153,66 @@ export default function AdminPanel() {
               const isSaving = savingId === doc._id;
               return (
                 <div key={doc._id} className="doctor-avail-item">
-                  <div className="specialist-top">
-                    <p className="doctor-avail-name">{doc.name}</p>
+                  <div className="doctor-avail-header">
+                    <div>
+                      <p className="doctor-avail-name">{doc.name}</p>
+                      <p className="doctor-avail-spec">{doc.specialization}</p>
+                    </div>
                     <span className={doc.isAvailable ? 'avail-pill on' : 'avail-pill off'}>
                       {doc.isAvailable ? 'Available' : 'Unavailable'}
                     </span>
                   </div>
 
-                  <p className="doctor-avail-spec">
-                    {doc.specialization} · In-Person: ₹{doc.consultationFee} · Video: ₹{videoFee}
-                  </p>
+                  <div className="doctor-fee-strip">
+                    <span>
+                      In-Person Fee: <strong>₹{doc.consultationFee}</strong>
+                    </span>
+                    <span>
+                      Video (80%): <strong>₹{videoFee}</strong>
+                    </span>
+                  </div>
 
-                  <button
-                    type="button"
-                    disabled={isSaving}
-                    className={doc.isAvailable ? 'btn btn-outline' : 'btn btn-primary'}
-                    onClick={() => handleToggleAvailability(doc._id)}
-                  >
-                    {doc.isAvailable ? 'Set Unavailable' : 'Set Available'}
-                  </button>
-
-                  <form
-                    className="admin-fee-row"
-                    onSubmit={(e) => handleUpdateFee(e, doc)}
-                  >
-                    <label htmlFor={`fee-${doc._id}`} className="visually-hidden">
-                      Consultation fee for {doc.name}
-                    </label>
-                    <input
-                      id={`fee-${doc._id}`}
-                      type="number"
-                      min={100}
-                      max={5000}
-                      className="form-control"
-                      value={feeInputs[doc._id] ?? ''}
-                      onChange={(e) =>
-                        setFeeInputs((prev) => ({
-                          ...prev,
-                          [doc._id]: e.target.value,
-                        }))
-                      }
-                      required
-                    />
+                  <div className="doctor-avail-controls">
                     <button
-                      type="submit"
-                      className="btn btn-outline"
+                      type="button"
                       disabled={isSaving}
+                      className={doc.isAvailable ? 'btn btn-outline' : 'btn btn-primary'}
+                      onClick={() => handleToggleAvailability(doc._id)}
                     >
-                      Save Fee
+                      {doc.isAvailable ? 'Set Unavailable' : 'Set Available'}
                     </button>
-                  </form>
+
+                    <form
+                      className="admin-fee-row"
+                      onSubmit={(e) => handleUpdateFee(e, doc)}
+                    >
+                      <label htmlFor={`fee-${doc._id}`} className="visually-hidden">
+                        Consultation fee for {doc.name}
+                      </label>
+                      <input
+                        id={`fee-${doc._id}`}
+                        type="number"
+                        min={100}
+                        max={5000}
+                        className="form-control"
+                        value={feeInputs[doc._id] ?? ''}
+                        onChange={(e) =>
+                          setFeeInputs((prev) => ({
+                            ...prev,
+                            [doc._id]: e.target.value,
+                          }))
+                        }
+                        required
+                      />
+                      <button
+                        type="submit"
+                        className="btn btn-outline"
+                        disabled={isSaving}
+                      >
+                        Save Fee
+                      </button>
+                    </form>
+                  </div>
                 </div>
               );
             })}

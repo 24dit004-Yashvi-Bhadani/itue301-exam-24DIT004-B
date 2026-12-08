@@ -981,43 +981,88 @@ a {
 
 .availability-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 0.85rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 
 .doctor-avail-item {
   border: 1px solid var(--border-subtle);
-  border-radius: 8px;
-  padding: 0.9rem;
+  border-radius: var(--radius);
+  padding: 1.25rem;
   background-color: var(--bg-page);
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.doctor-avail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .doctor-avail-name {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 1.08rem;
   font-weight: 700;
+  color: var(--text-main);
 }
 
 .doctor-avail-spec {
-  margin: 0;
-  font-size: 0.84rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.875rem;
   color: var(--text-muted);
+}
+
+.doctor-fee-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 7px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.doctor-avail-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 
 .admin-fee-row {
   display: flex;
   gap: 0.5rem;
   align-items: center;
-  margin-top: 0.25rem;
+  flex: 1 1 200px;
+  justify-content: flex-end;
 }
 
 .admin-fee-row .form-control {
-  min-height: 38px;
-  padding: 0.35rem 0.6rem;
-  font-size: 0.9rem;
+  min-height: 40px;
+  width: 110px;
+  padding: 0.4rem 0.65rem;
+  font-size: 0.92rem;
+}
+
+.admin-fee-row .btn,
+.doctor-avail-controls > .btn {
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .availability-list {
+    grid-template-columns: 1fr;
+  }
 }
 
 .action-row {
